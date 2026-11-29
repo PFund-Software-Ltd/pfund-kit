@@ -1,3 +1,13 @@
+## [0.1.26](https://github.com/PFund-Software-Ltd/pfund-kit/compare/v0.1.25...v0.1.26) - 2026-11-29
+
+### 🚀 Features
+
+- *(utils)* Add stable json for hashing values across runs
+
+### ⚙️ Miscellaneous Tasks
+
+- Add uv.lock
+
 ## [0.1.25](https://github.com/PFund-Software-Ltd/pfund-kit/compare/v0.1.24...v0.1.25) - 2026-11-10
 
 ### 🐛 Bug Fixes
