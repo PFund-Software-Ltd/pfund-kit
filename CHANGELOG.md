@@ -1,3 +1,13 @@
+## [0.1.27](https://github.com/PFund-Software-Ltd/pfund-kit/compare/v0.1.26...v0.1.27) - 2026-12-17
+
+### 🚀 Features
+
+- *(utils)* Add historical daily FX rates for reporting
+
+### 💼 Other
+
+- *(deps)* Bump pixi to 0.86.0, afterpython to 0.5.6, uv_build to 0.13.16
+
 ## [0.1.26](https://github.com/PFund-Software-Ltd/pfund-kit/compare/v0.1.25...v0.1.26) - 2026-11-29
 
 ### 🚀 Features
