@@ -286,7 +286,7 @@ def reset(ctx, config_file, logging_file, docker_file):
         filename = config.filename
         click.echo(f"Resetting {project_name}'s {filename}...")
         _reset_file(filename, has_default_file=False)
-        config.save()
+        config.reset()
 
     if logging_file:
         filename = config.LOGGING_CONFIG_FILENAME

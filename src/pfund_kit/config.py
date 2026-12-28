@@ -96,6 +96,18 @@ class Configuration(ABC):
                 name="Configuration",
             )
 
+        self._load_fields()
+
+        if needs_save:
+            if original:
+                self._backup(original)
+            self.save()
+
+        self.ensure_dirs()
+        self._initialize_default_files()
+
+    def _load_fields(self):
+        """Set every config field from self._data, or to its default if missing."""
         # Allow subclasses to initialize their attributes from _data
         self._initialize_from_data()
 
@@ -110,13 +122,12 @@ class Configuration(ABC):
         except ValueError as e:
             raise ValueError(f"{e}, fix it in {self.file_path}") from e
 
-        if needs_save:
-            if original:
-                self._backup(original)
-            self.save()
-
+    def reset(self):
+        """Set every config field back to its default and save the config file."""
+        self._data = {}
+        self._load_fields()
+        self.save()
         self.ensure_dirs()
-        self._initialize_default_files()
 
     def scoped(self, *parts: str) -> Self:
         """A copy with data/log/cache nested under `parts`.
