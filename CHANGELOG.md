@@ -1,3 +1,10 @@
+## [0.1.28](https://github.com/PFund-Software-Ltd/pfund-kit/compare/v0.1.27...v0.1.28) - 2026-12-28
+
+### 🐛 Bug Fixes
+
+- *(config)* Restore defaults on config reset
+- *(cli)* Exit with a non-zero code when config commands or pfund-shell fail
+
 ## [0.1.27](https://github.com/PFund-Software-Ltd/pfund-kit/compare/v0.1.26...v0.1.27) - 2026-12-17
 
 ### 🚀 Features
