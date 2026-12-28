@@ -114,8 +114,7 @@ def open_config(ctx, config_file, logging_file, docker_file, default_editor, edi
     project_name = paths.project_name
 
     if sum([config_file, logging_file, docker_file]) > 1:
-        click.echo("Please specify only one file to open")
-        return
+        raise click.UsageError("Please specify only one file to open", ctx=ctx)
 
     # Determine which file to open
     if config_file:
@@ -125,10 +124,10 @@ def open_config(ctx, config_file, logging_file, docker_file, default_editor, edi
     elif docker_file:
         file_path = config.docker_compose_file_path
     else:
-        click.echo(
-            f'Please specify a file to open, run "{project_name} config open --help" for more info'
-        )
-        return
+        raise click.UsageError("Please specify a file to open", ctx=ctx)
+
+    if not file_path.exists():
+        raise click.ClickException(f"{file_path} does not exist")
 
     # Handle opening the file
     if default_editor:
@@ -154,7 +153,7 @@ def open_config(ctx, config_file, logging_file, docker_file, default_editor, edi
                     f"Opened {project_name}'s {file_path.name} with {display_name}"
                 )
             except (FileNotFoundError, subprocess.CalledProcessError):
-                pass  # Error already printed by open_file_with_editor
+                ctx.exit(1)  # Error already printed by open_file_with_editor
         else:
             # No editor found, print helpful message
             click.echo("No code editor detected.", err=True)
@@ -163,6 +162,7 @@ def open_config(ctx, config_file, logging_file, docker_file, default_editor, edi
                 err=True,
             )
             click.echo(f"\nFile location: {file_path}")
+            ctx.exit(1)
 
 
 def _cli_path(value: Path) -> Path:
@@ -202,9 +202,7 @@ def set_config(ctx, data_path, log_path, cache_path):
 
     # Check if at least one option is provided
     if not any([data_path, log_path, cache_path]):
-        click.echo("Error: Please specify at least one path to update.", err=True)
-        click.echo("Run 'config set --help' for usage information.")
-        return
+        raise click.UsageError("Please specify at least one path to update", ctx=ctx)
 
     # Update configuration and track changes
     updated = []
@@ -250,7 +248,8 @@ def reset(ctx, config_file, logging_file, docker_file):
     config = ctx.obj["config"]
 
     # If no flags were set, set all to True
-    if not any([config_file, logging_file, docker_file]):
+    reset_all = not any([config_file, logging_file, docker_file])
+    if reset_all:
         config_file = logging_file = docker_file = True
 
     paths = config._paths
@@ -276,7 +275,12 @@ def reset(ctx, config_file, logging_file, docker_file):
             if default_file.exists():
                 shutil.copy(default_file, user_file)
                 click.echo(f"  Restored from default file {default_file.name}")
+            elif not reset_all:
+                raise click.ClickException(
+                    f"Default file {default_file.name} not found, nothing to restore"
+                )
             else:
+                # not every project has all the files, so only a warning
                 click.echo(
                     f"  Warning: Default file {default_file.name} not found, skipping",
                     err=True,

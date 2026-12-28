@@ -4,6 +4,8 @@ This module provides an interactive shell that dynamically discovers
 and loads command groups from installed packages via entry points.
 """
 
+import sys
+
 import click
 from prompt_toolkit import PromptSession
 from prompt_toolkit.key_binding import KeyBindings
@@ -77,7 +79,7 @@ def start_shell():
         print("\nExample pyproject.toml configuration:")
         print('[project.entry-points."pfund_shell.commands"]')
         print('pfeed = "pfeed.cli:pfeed_group"')
-        return
+        sys.exit(1)
 
     # Create the unified command collection for root-level commands
     # This merges all commands from all registered projects (pfeed, pfund, etc.)
